@@ -9,17 +9,12 @@ pipeline {
         }
         stage('Build') {
             steps {
-                sh 'git log -1 --oneline && ls -la'
-            }
-        }
-        stage('Test') {
-            steps {
-                sh 'python3 --version && test -f manage.py && echo "Django repo ready"'
+                sh 'docker build -t todo-app .'
             }
         }
         stage('Deploy') {
             steps {
-                sh 'echo "Pipeline loaded from Jenkinsfile in GitHub"'
+                sh 'docker run -d -p 8000:8000 todo-app'
             }
         }
     }
